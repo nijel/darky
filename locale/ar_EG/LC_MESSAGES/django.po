@@ -8,9 +8,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2017-11-22 08:30+0100\n"
-"PO-Revision-Date: 2026-11-26 23:51+0000\n"
-"Last-Translator: 233ahmedahmed155-cpu <233ahmedahmed155-"
-"cpu@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-02 12:51+0000\n"
+"Last-Translator: Gamal Elshaheed <gamalelshaheed@gmail.com>\n"
 "Language-Team: Arabic (Egypt) <https://hosted.weblate.org/projects/darky/"
 "master/ar_EG/>\n"
 "Language: ar_EG\n"
@@ -19,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
 "&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2026.12.1.dev0\n"
 
 #: html/base.html:7
 msgid "Gifts"
@@ -27,7 +26,7 @@ msgstr "الهدايا"
 
 #: html/base.html:7 html/base.html:35
 msgid "Overview"
-msgstr "نظرة عامة"
+msgstr "ملخص"
 
 #: html/base.html:23
 msgid "Toggle navigation"
@@ -35,11 +34,11 @@ msgstr "تبديل التنقل"
 
 #: html/base.html:36
 msgid "Own"
-msgstr "خاصة"
+msgstr "ملك"
 
 #: html/base.html:37 html/list.html:28
 msgid "Buying"
-msgstr "شراء"
+msgstr "يشترى"
 
 #: html/base.html:38 html/list-add-own.html:4 html/list-add.html:5
 msgid "Add"
@@ -47,7 +46,7 @@ msgstr "أضافة"
 
 #: html/base.html:40
 msgid "Wishlists"
-msgstr "قوائم الرغبات"
+msgstr "العولات"
 
 #: html/base.html:54
 msgid "Log out"
@@ -60,7 +59,7 @@ msgstr "هدايا للشراء"
 #: html/create.html:9 html/create.html:28
 #, python-format
 msgid "Create new gift for %(name)s"
-msgstr "إنشاء هدية جديدة لـ %(name)s"
+msgstr "أنشئ هدية جديدة لـ %(name)s"
 
 #: html/create.html:11 html/create.html:30
 msgid "Create new gift"
@@ -75,7 +74,7 @@ msgstr "أنت تضيف هدية لشخص آخر. سيكون مرئيًا لك �
 #: html/create.html:41
 #, python-format
 msgid "You are creating gift for %(name)s."
-msgstr "انت تنشأ هدية إلي %(name)s."
+msgstr "انت تنشأ هدية إلي%(name)s."
 
 #: html/create.html:44
 msgid "Create"
@@ -103,7 +102,7 @@ msgstr "شراء"
 
 #: html/gift-actions.html:11
 msgid "Revoke"
-msgstr "سحب او إبطال"
+msgstr "إلغاء"
 
 #: html/gift.html:15
 msgid "You are currently marked as buyer of this gift."
@@ -115,11 +114,11 @@ msgstr "تم شراء هذا العنصر."
 
 #: html/gift.html:23
 msgid "Gift for:"
-msgstr "هدية ل"
+msgstr "هدية لك:"
 
 #: html/gift.html:24
 msgid "Priority:"
-msgstr "أولوية"
+msgstr "أولوية:"
 
 #: html/gift.html:27
 msgid "Estimated price:"
@@ -131,7 +130,7 @@ msgstr "المزيد من التفاصيل:"
 
 #: html/list-add.html:4
 msgid "Here you can add gifts you want to buy this person."
-msgstr "هنا يمكنك إضافة الهدايا التي ترغب في شرائها لهذا الشخص ."
+msgstr "هنا يمكنك إضافة الهدايا التي ترغب في شرائها لهذا الشخص."
 
 #: html/list.html:7
 msgid "User"
@@ -139,11 +138,11 @@ msgstr "مستخدم"
 
 #: html/list.html:9 wishlist/models.py:29
 msgid "Title"
-msgstr "Tom Ovlien عنوان"
+msgstr "عنوان"
 
 #: html/list.html:10
 msgid "Price"
-msgstr "سعر"
+msgstr "السعر"
 
 #: html/list.html:11 wishlist/models.py:50
 msgid "Priority"
@@ -152,7 +151,7 @@ msgstr "أولوية"
 #: html/list.html:11
 msgctxt "Shortcut for priority"
 msgid "P"
-msgstr "Adult"
+msgstr "بالغ"
 
 #: html/list.html:12
 msgid "Actions"
@@ -176,11 +175,11 @@ msgstr "تسجيل الخروج"
 
 #: html/registration/logged_out.html:10
 msgid "You have been logged out. Go back to <a href=\"/login/\">login</a>."
-msgstr "لقد تم تسجيل خروجك . العودة الي الدخول<a href=\"/login/\"></a>."
+msgstr "تم تسجيل خروجك. ارجع إلى صفحة تسجيل الدخول."
 
 #: html/registration/login.html:7 html/registration/login.html:19
 msgid "Login"
-msgstr "تسجيل الدخول"
+msgstr "سجيل الدخول"
 
 #: html/registration/login.html:12
 msgid "Your username and password didn't match. Please try again."
@@ -196,11 +195,11 @@ msgstr "منخفظ جدا"
 
 #: wishlist/models.py:11
 msgid "Low"
-msgstr "واطى"
+msgstr "قليل"
 
 #: wishlist/models.py:12
 msgid "Standard"
-msgstr "اساسى"
+msgstr "معيار"
 
 #: wishlist/models.py:13
 msgid "High"
@@ -212,19 +211,19 @@ msgstr "عالى جدا"
 
 #: wishlist/models.py:32
 msgid "Description"
-msgstr "توصيف"
+msgstr "وصف"
 
 #: wishlist/models.py:34
 msgid ""
 "You can use <a href=\"http://daringfireball.net/projects/markdown/syntax"
 "\">Markdown</a>."
 msgstr ""
-"<a href=\"http://daringfireball.net/projects/markdown/syntax\"></a>’ممكن ان "
-"تستخدم."
+"يمكنك استخدام<a href=\"http://daringfireball.net/projects/markdown/syntax\">"
+"markdown/syntax\"&gt;Markdown</a>."
 
 #: wishlist/models.py:44
 msgid "Link"
-msgstr "حلقة وصل"
+msgstr "لينك"
 
 #: wishlist/models.py:47
 msgid "Expected price"
@@ -233,11 +232,11 @@ msgstr "السعر المتوقع"
 #: wishlist/views.py:68
 #, python-format
 msgid "Gift \"%s\" created."
-msgstr "هدية \"%s\" خلقت."
+msgstr "تم إنشاء الهدية \"%s\"."
 
 #: wishlist/views.py:71
 msgid "Gift not created!"
-msgstr "هدية لم تخلق!"
+msgstr "هدية غير مصنوعة!"
 
 #: wishlist/views.py:89
 #, python-format
@@ -255,9 +254,9 @@ msgid "Gift \"%s\" deleted."
 msgstr "هدية \"%s\" حذفت."
 
 #: wishlist/views.py:128
-#, fuzzy, python-format
+#, python-format
 msgid "Gift \"%s\" updated."
-msgstr "Gift \"%s\" updated."
+msgstr "تم تحديث الهدية \"%s\"."
 
 #: wishlist/views.py:131
 msgid "Gift not updated!"
