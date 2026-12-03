@@ -7,6 +7,30 @@ Wishes tracking application.
 [![codecov](https://codecov.io/gh/nijel/darky/branch/master/graph/badge.svg)](https://codecov.io/gh/nijel/darky)
 [![pre-commit.ci status](https://results.pre-commit.ci/badge/github/nijel/darky/master.svg)](https://results.pre-commit.ci/latest/github/nijel/darky/master)
 
+## Local development
+
+Install uv and GNU gettext, then run these commands from the repository root.
+uv uses the Python version in `.python-version` by default.
+
+```sh
+uv sync --locked
+uv run --locked python manage.py compilemessages
+uv run --locked python manage.py migrate
+uv run --locked python manage.py runserver
+```
+
+Run the Django tests and set up the Git hooks with these commands.
+
+```sh
+uv run --locked python manage.py test
+uv run --locked pre-commit install
+uv run --locked pre-commit run --all-files
+```
+
+For a runtime-only environment, use `uv sync --locked --no-default-groups`.
+To update a direct dependency, change its pin in `pyproject.toml`, run
+`uv lock`, and commit the updated manifest and lockfile together.
+
 ## License
 
 Copyright (C) 2008 - 2016 Michal Čihař michal@cihar.com
