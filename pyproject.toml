@@ -8,7 +8,9 @@ dependencies = [
   "crispy-bootstrap3==2024.1",
   "django==5.2.20",
   "django-crispy-forms==2.7",
-  "markdown==3.11.4"
+  "granian==2.8.9",
+  "markdown==3.11.4",
+  "psycopg==3.3.9"
 ]
 description = "Wishes tracking application"
 name = "darky"
@@ -49,6 +51,7 @@ select = ["ALL"]
 max-complexity = 16
 
 [tool.ruff.lint.per-file-ignores]
+".github/scripts/*.py" = ["INP001"]
 "wishlist/migrations/0001_initial.py" = ["E501"]
 "wishlist/migrations/0003_auto_20181009_1330.py" = ["E501"]
 

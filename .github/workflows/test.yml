@@ -1,6 +1,9 @@
-name: Test
+name: Test and publish
 
 on: [push, pull_request]
+
+permissions:
+  contents: read
 
 jobs:
   test:
@@ -14,6 +17,8 @@ jobs:
 
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      with:
+        persist-credentials: false
     - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       with:
         version: 0.13.12
@@ -34,3 +39,66 @@ jobs:
     - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
       with:
         name: Python ${{ matrix.python-version }}
+
+  release-tests:
+    runs-on: ubuntu-26.04
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      with:
+        persist-credentials: false
+    - run: python3 -m unittest discover -s .github/scripts
+
+  container:
+    needs: [test, release-tests]
+    runs-on: ubuntu-26.04
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      with:
+        persist-credentials: false
+    - name: Build the release image
+      run: docker build --platform linux/amd64 --tag darky:local .
+    - name: Check image contents
+      run: |
+        docker run --rm darky:local sh -ec '
+          test "$(id -u)" = 10001
+          test -z "$(find /app -type f \( -name "*.db*" -o -name "*.sqlite*" -o -name ".env*" \) -print -quit)"
+          test ! -e /app/.git
+          test ! -e /app/.aws
+        '
+    - name: Test SQLite
+      run: bash .github/scripts/container-smoke.sh sqlite3
+    - name: Test PostgreSQL
+      run: bash .github/scripts/container-smoke.sh postgresql
+    - name: Save the tested image
+      if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+      run: docker save darky:local | gzip -1 > image.tar.gz
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+      if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+      with:
+        name: tested-image
+        path: image.tar.gz
+        if-no-files-found: error
+        retention-days: 7
+
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    needs: container
+    runs-on: ubuntu-26.04
+    environment: ghcr-publish
+    permissions:
+      contents: read
+      packages: write
+    steps:
+    - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+      with:
+        name: tested-image
+    - name: Push the tested image
+      env:
+        GHCR_TOKEN: ${{ github.token }}
+      run: |
+        set -euo pipefail
+        image="ghcr.io/${GITHUB_REPOSITORY,,}:sha-$GITHUB_SHA"
+        docker load --input image.tar.gz
+        printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+        docker tag darky:local "$image"
+        docker push "$image"
