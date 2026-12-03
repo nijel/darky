@@ -14,31 +14,23 @@ jobs:
 
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-    - name: Cache pip
-      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+    - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
       with:
-        path: ~/.cache/pip
-        key: ${{ runner.os }}-pip-${{ matrix.python-version }}-${{ hashFiles('**/requirements*.txt') }}
-    - name: Set up Python ${{ matrix.python-version }}
-      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-      with:
+        version: 0.13.12
         python-version: ${{ matrix.python-version }}
+        enable-cache: false
     - run: sudo apt-get update
     - run: sudo apt-get install -y gettext
-    - name: Install pip dependencies
-      run: |
-        pip install --upgrade pip wheel setuptools
-        pip install -r requirements.txt -r requirements-dev.txt
     - name: Compile MO files
-      run: ./manage.py compilemessages
+      run: uv run --locked --no-default-groups --group test python manage.py compilemessages
     - name: Django checks
-      run: ./manage.py check
+      run: uv run --locked --no-default-groups --group test python manage.py check
     - name: Test with Django
-      run: coverage run ./manage.py test
+      run: uv run --locked --no-default-groups --group test coverage run manage.py test
     - name: Coverage
       run: |
-        coverage combine
-        coverage xml
+        uv run --locked --no-default-groups --group test coverage combine
+        uv run --locked --no-default-groups --group test coverage xml
     - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
       with:
         name: Python ${{ matrix.python-version }}
