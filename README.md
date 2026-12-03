@@ -9,6 +9,7 @@ Wishes tracking application.
 
 ## Local development
 
+Darky requires Python 3.13 or newer within the range in `pyproject.toml`.
 Install uv and GNU gettext, then run these commands from the repository root.
 uv uses the Python version in `.python-version` by default.
 
