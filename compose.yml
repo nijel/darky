@@ -1,0 +1,28 @@
+x-darky: &darky
+  image: ${DARKY_IMAGE:-darky:local}
+  environment:
+    DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Set DJANGO_SECRET_KEY}
+    DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-}
+    DJANGO_CSRF_TRUSTED_ORIGINS: ${DJANGO_CSRF_TRUSTED_ORIGINS:-}
+    DARKY_HTTPS: ${DARKY_HTTPS:-0}
+  volumes:
+  - sqlite:/data
+
+services:
+  migrate:
+    <<: *darky
+    build: .
+    command: [python, manage.py, migrate, --noinput]
+    healthcheck:
+      disable: true
+
+  web:
+    <<: *darky
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    ports:
+    - 127.0.0.1:${DARKY_PORT:-8000}:8000
+
+volumes:
+  sqlite:

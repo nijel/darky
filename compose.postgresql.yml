@@ -1,0 +1,33 @@
+x-postgresql: &postgresql
+  DARKY_DB_ENGINE: postgresql
+  DARKY_DB_HOST: postgres
+  DARKY_DB_NAME: darky
+  DARKY_DB_USER: darky
+  DARKY_DB_PASSWORD: ${DARKY_DB_PASSWORD:?Set DARKY_DB_PASSWORD}
+
+services:
+  postgres:
+    image: postgres:17@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9
+    environment:
+      POSTGRES_DB: darky
+      POSTGRES_USER: darky
+      POSTGRES_PASSWORD: ${DARKY_DB_PASSWORD:?Set DARKY_DB_PASSWORD}
+    healthcheck:
+      test: [CMD, pg_isready, -U, darky, -d, darky]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+    volumes:
+    - postgres:/var/lib/postgresql/data
+
+  migrate:
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment: *postgresql
+
+  web:
+    environment: *postgresql
+
+volumes:
+  postgres:
