@@ -12,8 +12,8 @@ jobs:
       matrix:
         python-version:
         - '3.11'
-        - '3.12'
-    name: Python ${{ matrix.python-version }}
+        - ''
+    name: Python ${{ matrix.python-version || 'project default' }}
 
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -38,7 +38,7 @@ jobs:
         uv run --locked --no-default-groups --group test coverage xml
     - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
       with:
-        name: Python ${{ matrix.python-version }}
+        name: Python ${{ matrix.python-version || 'project default' }}
 
   release-tests:
     runs-on: ubuntu-26.04
@@ -57,6 +57,14 @@ jobs:
         persist-credentials: false
     - name: Build the release image
       run: docker build --platform linux/amd64 --tag darky:local .
+    - name: Check image Python version
+      run: |
+        expected="$(cat .python-version)"
+        actual="$(docker run --rm darky:local python -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")')"
+        if [ "$actual" != "$expected" ]; then
+          printf 'Image uses Python %s, but .python-version specifies %s\n' "$actual" "$expected" >&2
+          exit 1
+        fi
     - name: Check image contents
       run: |
         docker run --rm darky:local sh -ec '

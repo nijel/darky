@@ -2,5 +2,33 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "github>WeblateOrg/meta:renovate"
+  ],
+  "packageRules": [
+    {
+      "description": "Keep Darky's supported Python range under maintainer control",
+      "matchManagers": ["pep621"],
+      "matchDepTypes": ["requires-python"],
+      "matchDepNames": ["python"],
+      "enabled": false
+    },
+    {
+      "description": "Propose only the next Python minor and let CI enforce requires-python",
+      "matchManagers": ["dockerfile", "pyenv"],
+      "matchDatasources": ["docker"],
+      "matchDepNames": ["python"],
+      "allowedVersions": "/^{{major}}\\.({{minor}}|{{add minor 1}})(-slim-bookworm)?$/"
+    },
+    {
+      "description": "Review changes to the Docker and local Python versions together",
+      "matchManagers": ["dockerfile", "pyenv"],
+      "matchDatasources": ["docker"],
+      "matchDepNames": ["python"],
+      "matchUpdateTypes": ["minor"],
+      "groupName": "Python runtime",
+      "groupSlug": "python-runtime",
+      "additionalBranchPrefix": "",
+      "minimumGroupSize": 2,
+      "automerge": false
+    }
   ]
 }
