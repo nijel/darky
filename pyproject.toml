@@ -10,7 +10,7 @@ dependencies = [
   "django-crispy-forms==2.7",
   "granian==2.8.9",
   "markdown==3.11.4",
-  "psycopg==3.3.9"
+  "psycopg[binary]==3.3.9"
 ]
 description = "Wishes tracking application"
 name = "darky"
