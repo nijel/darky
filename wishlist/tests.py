@@ -1,10 +1,19 @@
 from http import HTTPStatus
 
 from django.contrib.auth.models import User
-from django.test import TestCase, override_settings
+from django.test import SimpleTestCase, TestCase, override_settings
 from django.urls import reverse
 
 from wishlist.models import Gift
+
+
+class HealthTests(SimpleTestCase):
+    def test_health(self):
+        response = self.client.get("/healthz", headers={"host": "127.0.0.1:8000"})
+        self.assertEqual(response.status_code, HTTPStatus.OK)
+        self.assertEqual(response.content, b"ok\n")
+        self.assertEqual(response.headers["Content-Type"], "text/plain")
+        self.assertIn("no-store", response.headers["Cache-Control"])
 
 
 @override_settings(LANGUAGE_CODE="en", LANGUAGES=[("en", "English")])

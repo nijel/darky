@@ -56,6 +56,10 @@ For an external PostgreSQL server, supply `DARKY_DB_ENGINE=postgresql` and
 to both the migration and app containers. `DARKY_DB_PORT` defaults to 5432.
 For SQLite with a bind mount, give UID 10001 write access to `/data`.
 
+The container checks `http://127.0.0.1:8000/healthz` for HTTP 200 and a
+plain-text body of `ok` followed by a newline. This checks that Django can
+serve requests. Database availability can be monitored separately.
+
 For a public deployment, set `DJANGO_ALLOWED_HOSTS` to a space-separated list
 of hostnames. Terminate HTTPS at the reverse proxy and set `DARKY_HTTPS=1`
 for secure cookies and for Django to recognize the proxy's

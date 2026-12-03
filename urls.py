@@ -3,14 +3,23 @@ import django.views.static
 from django.conf import settings
 from django.contrib import admin
 from django.contrib.auth import views as auth_views
+from django.http import HttpResponse
 from django.urls import path, re_path
+from django.views.decorators.cache import never_cache
 
 import wishlist.views
 
 admin.autodiscover()
 
+
+@never_cache
+def health(request):
+    return HttpResponse("ok\n", content_type="text/plain")
+
+
 urlpatterns = [
     path("", wishlist.views.overview),
+    path("healthz", health),
     path("create/", wishlist.views.create),
     path("buy/", wishlist.views.buylist),
     path("login/", auth_views.LoginView.as_view()),
