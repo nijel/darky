@@ -149,7 +149,7 @@ LOGIN_REDIRECT_URL = "/"
 
 EMAIL_SUBJECT_PREFIX = "[darky] "
 
-ALLOWED_HOSTS = ["darky", "localhost", "127.0.0.1"]
+ALLOWED_HOSTS = ["darky", "localhost", "127.0.0.1", "192.168.122.20"]
 
 # Force sane test runner
 TEST_RUNNER = "django.test.runner.DiscoverRunner"
