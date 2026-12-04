@@ -34,10 +34,18 @@ trap cleanup EXIT
 compose up --wait --no-build
 base_url="http://$(compose port web 8000)"
 curl --silent --show-error --fail "$base_url/healthz" | cmp - <(printf 'ok\n')
-curl --silent --show-error --fail "$base_url/login/" | grep -F 'name="username"'
-curl --silent --show-error --fail "$base_url/media/css/style.css" --output /dev/null
-curl --silent --show-error --fail "$base_url/media/js/navigation.js" --output /dev/null
-curl --silent --show-error --fail "$base_url/static/admin/css/base.css" --output /dev/null
+login_page=$(curl --silent --show-error --fail "$base_url/login/")
+grep -F 'name="username"' <<< "$login_page"
+stylesheet=$(sed -nE 's@.*href="(/static/darky/style\.[0-9a-f]{12}\.css)".*@\1@p' <<< "$login_page")
+test -n "$stylesheet"
+curl --silent --show-error --fail "$base_url$stylesheet" --output /dev/null
+for asset in darky/navigation.js admin/css/base.css; do
+    asset_url=$(compose exec -T web python -c \
+        'import sys; import django; from django.templatetags.static import static; django.setup(); print(static(sys.argv[1]))' \
+        "$asset")
+    [[ "$asset_url" =~ \.[0-9a-f]{12}\. ]]
+    curl --silent --show-error --fail "$base_url$asset_url" --output /dev/null
+done
 
 compose exec -T web python manage.py shell -c \
     "from django.db import connection; from django.contrib.auth.models import User; assert connection.vendor == '$vendor'; User.objects.create_user(username='container-smoke')"

@@ -7,9 +7,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% trans "Gifts" %} - {% block title %}{% trans "Overview" %}{% endblock %}</title>
-  <link rel="stylesheet" href="{% get_media_prefix %}css/style.css">
+  <link rel="stylesheet" href="{% static 'darky/style.css' %}">
   {% if user.is_authenticated %}
-  <script src="{% get_media_prefix %}js/navigation.js" defer></script>
+  <script src="{% static 'darky/navigation.js' %}" defer></script>
   {% endif %}
 </head>
 <body>

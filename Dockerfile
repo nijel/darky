@@ -17,7 +17,7 @@ RUN uv sync --locked --no-default-groups
 COPY LICENSE manage.py settings.py container_settings.py urls.py wsgi.py ./
 COPY html/ html/
 COPY locale/ locale/
-COPY media/ media/
+COPY static/ static/
 COPY wishlist/ wishlist/
 RUN DJANGO_SECRET_KEY=asset-build-only python manage.py compilemessages \
     && DJANGO_SECRET_KEY=asset-build-only python manage.py collectstatic --noinput
@@ -43,4 +43,4 @@ EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
     CMD response="$(curl -fsS --noproxy '*' --max-time 3 --write-out '%{http_code}' http://127.0.0.1:8000/healthz)" \
     && [ "$response" = "$(printf 'ok\n200')" ]
-CMD ["granian", "--interface", "wsgi", "--host", "0.0.0.0", "--port", "8000", "--no-ws", "--access-log", "--static-path-route", "/static", "--static-path-mount", "/app/staticfiles", "--static-path-route", "/media", "--static-path-mount", "/app/media", "wsgi:application"]
+CMD ["granian", "--interface", "wsgi", "--host", "0.0.0.0", "--port", "8000", "--no-ws", "--access-log", "--static-path-route", "/static", "--static-path-mount", "/app/staticfiles", "wsgi:application"]
