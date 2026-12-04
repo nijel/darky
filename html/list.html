@@ -1,54 +1,57 @@
 {% load i18n %}
 
-<table class="table table-striped">
-<thead>
-<tr>
-{% if show_user %}
-<th>{% trans "User" %}</th>
-{% endif %}
-<th>{% trans "Title" %}</th>
-<th width="100px">{% trans "Price" %}</th>
-<th width="50px"><abbr title="{% trans "Priority" %}">{% trans "P" context "Shortcut for priority" %}</abbr></th>
-<th width="220px">{% trans "Actions" %}</th>
-</tr>
-</thead>
-<tbody>
-{% for gift in gifts %}
-<tr class="{% if gift.buyer == user %}info{% else %}{% if gift.buyer %}warning{% endif %}{% endif %}">
-{% if show_user %}
-<td><a href="/{{ gift.owner.username }}/">{{ gift.owner.get_full_name }}</a></td>
-{% endif %}
-<td>
-{% if gift.buyer and gift.buyer != user %}
-<span class="badge pull-right">{% trans "Taken" %}</span>
-{% endif %}
-{% if gift.private %}
-<span class="badge pull-right">{% trans "Private" %}</span>
-{% elif gift.buyer and gift.buyer == user %}
-<span class="badge pull-right">{% trans "Buying" %}</span>
-{% endif %}
-<a href="{{ gift.get_absolute_url }}">{{ gift.title }}</a>
-</td>
-<td>{% if gift.price %}{{ gift.price }}{% else %}<abbr title="{% trans "Not defined" %}">-</abbr>{% endif %}</td>
-<td><abbr title="{{ gift.get_priority_display }}">
-{% if gift.priority == 1 %}
-<span class="glyphicon glyphicon-chevron-down"></span>
-{% elif gift.priority == 2 %}
-<span class="glyphicon glyphicon-chevron-down text-muted"></span>
-{% elif gift.priority == 3 %}
-<span class="glyphicon glyphicon-minus text-muted"></span>
-{% elif gift.priority == 4 %}
-<span class="glyphicon glyphicon-chevron-up text-muted"></span>
-{% elif gift.priority == 5 %}
-<span class="glyphicon glyphicon-chevron-up"></span>
-{% else %}
-{{ gift.priority }}
-{% endif %}
-</abbr></td>
-<td class="action">
-{% include "gift-actions.html" %}
-</td>
-</tr>
-{% endfor %}
-</tbody>
-</table>
+<div class="table-scroll" role="region" aria-labelledby="wishlist-{{ heading_id }}" tabindex="0">
+  <table class="gift-table">
+    <thead>
+      <tr>
+        {% if show_user %}
+        <th scope="col">{% trans "User" %}</th>
+        {% endif %}
+        <th scope="col">{% trans "Title" %}</th>
+        <th scope="col" class="gift-price">{% trans "Price" %}</th>
+        <th scope="col" class="gift-priority">
+          <abbr title="{% trans "Priority" %}">{% trans "P" context "Shortcut for priority" %}</abbr>
+        </th>
+        <th scope="col" class="gift-action-column">{% trans "Actions" %}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for gift in gifts %}
+      <tr{% if gift.buyer == user %} class="row-buying"{% elif gift.buyer %} class="row-taken"{% endif %}>
+        {% if show_user %}
+        <td><a href="/{{ gift.owner.username }}/">{{ gift.owner.get_full_name }}</a></td>
+        {% endif %}
+        <td>
+          <div class="gift-title">
+            <a href="{{ gift.get_absolute_url }}">{{ gift.title }}</a>
+            {% if gift.private or gift.buyer %}
+            <div class="gift-statuses">
+              {% if gift.buyer and gift.buyer != user %}
+              <span class="badge">{% trans "Taken" %}</span>
+              {% endif %}
+              {% if gift.private %}
+              <span class="badge">{% trans "Private" %}</span>
+              {% elif gift.buyer == user %}
+              <span class="badge">{% trans "Buying" %}</span>
+              {% endif %}
+            </div>
+            {% endif %}
+          </div>
+        </td>
+        <td>{% if gift.price %}{{ gift.price }}{% else %}<abbr title="{% trans "Not defined" %}">-</abbr>{% endif %}</td>
+        <td>
+          {% if gift.priority >= 1 and gift.priority <= 5 %}
+          <abbr class="priority-marker{% if gift.priority == 1 or gift.priority == 5 %} priority-strong{% endif %}" title="{{ gift.get_priority_display }}">
+            <span aria-hidden="true">{% if gift.priority <= 2 %}↓{% elif gift.priority >= 4 %}↑{% else %}−{% endif %}</span>
+            <span class="visually-hidden">{{ gift.get_priority_display }}</span>
+          </abbr>
+          {% else %}
+          <abbr title="{{ gift.get_priority_display }}">{{ gift.priority }}</abbr>
+          {% endif %}
+        </td>
+        <td>{% include "gift-actions.html" %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

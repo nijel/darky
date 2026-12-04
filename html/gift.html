@@ -7,8 +7,8 @@
 
 {% block content %}
 
-<div class="panel panel-default">
-<div class="panel-heading"><h4>{{ gift.title }}</h4></div>
+<div class="panel">
+<div class="panel-heading"><h1>{{ gift.title }}</h1></div>
 <div class="panel-body">
 
 {% if gift.buyer == user %}
@@ -19,16 +19,16 @@
 {% endif %}
 {% endif %}
 
-<table class="table">
-<tr><th>{% trans "Gift for:" %}</th><td>{{ gift.owner.get_full_name }}</td></tr>
-<tr><th>{% trans "Priority:" %}</th><td>{{ gift.get_priority_display }}</td></tr>
+<table class="gift-details">
+<tr><th scope="row">{% trans "Gift for:" %}</th><td>{{ gift.owner.get_full_name }}</td></tr>
+<tr><th scope="row">{% trans "Priority:" %}</th><td>{{ gift.get_priority_display }}</td></tr>
 
 {% if gift.price %}
-<tr><th>{% trans "Estimated price:" %}</th><td>{{ gift.price }}</td></tr>
+<tr><th scope="row">{% trans "Estimated price:" %}</th><td>{{ gift.price }}</td></tr>
 {% endif %}
 
 {% if gift.url %}
-<tr><th>{% trans "More details:" %}</th><td><a href="{{ gift.url }}">{{ gift.url }}</a></td></tr>
+<tr><th scope="row">{% trans "More details:" %}</th><td><a href="{{ gift.url }}">{{ gift.url }}</a></td></tr>
 {% endif %}
 <tr><td colspan="2">
 {{ gift.description_html|safe }}

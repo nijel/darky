@@ -1,7 +1,6 @@
 {% extends "base.html" %}
 
 {% load i18n %}
-{% load crispy_forms_tags %}
 {% load messages %}
 
 {% block title %}{% trans "Login" %}{% endblock %}
@@ -15,15 +14,17 @@
 <form method="post" action=".">
 {% csrf_token %}
 <input type="hidden" name="next" value="{{ next }}" />
-<div class="panel panel-primary">
-<div class="panel-heading">{% trans "Login" %}</div>
+<div class="panel panel-accent">
+<div class="panel-heading"><h1>{% trans "Login" %}</h1></div>
 
 <div class="panel-body">
-{{ form|crispy }}
+<div class="form-fields">
+{{ form.as_div }}
+</div>
 </div>
 
 <div class="panel-footer">
-<input type="submit" value="{% trans "Log in" %}" class="btn btn-default" />
+<input type="submit" value="{% trans "Log in" %}" class="button button-primary" />
 </div>
 </div>
 </form>

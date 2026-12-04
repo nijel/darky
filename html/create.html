@@ -1,7 +1,6 @@
 {% extends "base.html" %}
 
 {% load i18n %}
-{% load crispy_forms_tags %}
 {% load messages %}
 
 {% block title %}
@@ -22,26 +21,27 @@
 {% csrf_token %}
 <input type="hidden" name="for" value="{{ foruser.username }}" />
 
-<div class="panel panel-primary">
-<div class="panel-heading">
-{% if foruser %}
+<div class="panel panel-accent">
+<div class="panel-heading"><h1>{% if foruser %}
 {% blocktrans with foruser.get_full_name as name %}Create new gift for {{ name }}{% endblocktrans %}
 {% else %}
 {% trans "Create new gift" %}
-{% endif %}
+{% endif %}</h1>
 </div>
 
 <div class="panel-body">
-{{ form|crispy }}
+<div class="form-fields">
+{{ form.as_div }}
+</div>
 </div>
 
 <div class="panel-footer">
 {% if foruser %}
-<p class="helptext pull-right">
+<p class="panel-note">
 {% blocktrans with foruser.get_full_name as name %}You are creating gift for {{ name }}.{% endblocktrans %}
 </p>
 {% endif %}
-<input type="submit" value="{% trans "Create" %}" class="btn btn-default" />
+<input type="submit" value="{% trans "Create" %}" class="button button-primary" />
 </div>
 </div>
 </form>

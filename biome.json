@@ -1,17 +1,5 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
-  "files": {
-    "includes": [
-      "**",
-      "!media/js/bootstrap.js",
-      "!media/js/bootstrap.min.js",
-      "!media/css/bootstrap.css",
-      "!media/css/bootstrap.min.css",
-      "!media/css/bootstrap-theme.css",
-      "!media/css/bootstrap-theme.min.css",
-      "!media/js/jquery-2.1.1.min.js"
-    ]
-  },
   "assist": {
     "actions": {
       "source": {
@@ -37,11 +25,6 @@
   "formatter": {
     "enabled": true,
     "indentStyle": "space"
-  },
-  "javascript": {
-    "globals": [
-      "$"
-    ]
   },
   "json": {
     "formatter": {

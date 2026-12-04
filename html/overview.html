@@ -7,15 +7,12 @@
 {% regroup gifts by owner as gift_list %}
 
 {% for gift in gift_list %}
-<div class="panel panel-default panel-list">
-<div class="panel-heading"><h4><a href="/{{ gift.grouper }}/">{{ gift.grouper.get_full_name }}</a></h4></div>
-<div class="panel-body">
-
+<div class="panel">
+<div class="panel-heading"><h2 id="wishlist-{{ gift.grouper.pk }}"><a href="/{{ gift.grouper }}/">{{ gift.grouper.get_full_name }}</a></h2></div>
 {% with gift.list as gifts %}
-{% include "list.html" %}
+{% include "list.html" with heading_id=gift.grouper.pk %}
 {% endwith %}
 
-</div>
 {% if user == gift.grouper %}
 {% include "list-add-own.html" %}
 {% else %}

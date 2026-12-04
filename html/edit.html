@@ -1,7 +1,6 @@
 {% extends "base.html" %}
 
 {% load i18n %}
-{% load crispy_forms_tags %}
 
 {% block title %}{% trans "Edit gift" %}{% endblock %}
 
@@ -10,15 +9,17 @@
 <form method="POST" action=".">
 {% csrf_token %}
 
-<div class="panel panel-primary">
-<div class="panel-heading">{% trans "Edit gift" %}</div>
+<div class="panel panel-accent">
+<div class="panel-heading"><h1>{% trans "Edit gift" %}</h1></div>
 
 <div class="panel-body">
-{{ form|crispy }}
+<div class="form-fields">
+{{ form.as_div }}
+</div>
 </div>
 
 <div class="panel-footer">
-<input type="submit" value="{% trans "Save" %}" class="btn btn-default" />
+<input type="submit" value="{% trans "Save" %}" class="button button-primary" />
 </div>
 </div>
 </form>

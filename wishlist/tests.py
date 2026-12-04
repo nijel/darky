@@ -64,6 +64,9 @@ class NavigationTests(WishlistTestCase):
             {"username": "alice", "password": "wrong", "next": "/alice/"},
         )
         self.assertContains(response, "Your username and password didn't match.")
+        self.assertContains(response, 'class="errorlist nonfield"')
+        self.assertContains(response, 'name="username" value="alice"')
+        self.assertContains(response, 'name="next" value="/alice/"')
         self.assertNotIn("_auth_user_id", self.client.session)
 
         response = self.client.post(
@@ -184,7 +187,7 @@ class GiftListTests(WishlistTestCase):
             with self.subTest(badge=label):
                 self.assertContains(
                     response,
-                    f'<span class="badge pull-right">{label}</span>',
+                    f'<span class="badge">{label}</span>',
                     html=True,
                 )
         self.assertContains(response, 'href="/create/?for=alice"')
@@ -217,18 +220,19 @@ class GiftListTests(WishlistTestCase):
 
     def test_priority_indicators_and_price_render_in_list(self):
         response = self.client.get("/")
-        for label, icon in (
-            ("Very low", "chevron-down"),
-            ("Low", "chevron-down text-muted"),
-            ("Standard", "minus text-muted"),
-            ("High", "chevron-up text-muted"),
-            ("Very high", "chevron-up"),
+        for label, symbol, emphasis in (
+            ("Very low", "↓", " priority-strong"),
+            ("Low", "↓", ""),
+            ("Standard", "\N{MINUS SIGN}", ""),
+            ("High", "↑", ""),
+            ("Very high", "↑", " priority-strong"),
         ):
             with self.subTest(priority=label):
                 self.assertContains(
                     response,
-                    f'<abbr title="{label}"><span class="glyphicon glyphicon-{icon}">'
-                    "</span></abbr>",
+                    f'<abbr class="priority-marker{emphasis}" title="{label}">'
+                    f'<span aria-hidden="true">{symbol}</span>'
+                    f'<span class="visually-hidden">{label}</span></abbr>',
                     html=True,
                 )
         self.assertContains(response, "<td>60</td>", html=True)
@@ -265,7 +269,7 @@ class GiftDetailTests(WishlistTestCase):
         )
         response = self.client.get(gift.get_absolute_url())
         self.assertTemplateUsed(response, "gift.html")
-        self.assertContains(response, "<h4>Camping light</h4>", html=True)
+        self.assertContains(response, "<h1>Camping light</h1>", html=True)
         self.assertContains(
             response,
             "<p>A <strong>bright</strong> light.</p>",
@@ -393,6 +397,10 @@ class GiftFormTests(WishlistTestCase):
                 self.assertTrue(form.has_error(field, code))
         self.assertContains(response, "Gift not created!")
         self.assertContains(response, 'class="alert alert-danger error"')
+        self.assertContains(response, 'name="for" value="alice"')
+        self.assertContains(response, 'name="url" value="not a URL"')
+        self.assertContains(response, 'aria-describedby="id_url_error"')
+        self.assertContains(response, 'id="id_url_error"')
         self.assertFalse(Gift.objects.exists())
 
     def test_edit_prefills_form_and_updates_gift(self):
