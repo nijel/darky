@@ -1,6 +1,6 @@
 {% load i18n %}
 
 <div class="panel-footer">
-  <a href="/create/?for={{ listuser.username }}" class="button button-success">{% trans "Add" %}</a>
+  <a href="/create/?for={{ listuser.username|urlencode }}" class="button button-success">{% trans "Add" %}</a>
   <p class="panel-note">{% trans "Here you can add gifts you want to buy this person." %}</p>
 </div>
