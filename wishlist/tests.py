@@ -168,6 +168,18 @@ class GiftListTests(WishlistTestCase):
         self.assertContains(response, 'href="/create/"', count=2)
         self.assertNotContains(response, self.hidden.title)
 
+    def test_add_link_preserves_plus_in_recipient_username(self):
+        self.owner.username = "ana+books"
+        self.owner.save(update_fields=["username"])
+        link = "/create/?for=ana%2Bbooks"
+
+        for path in ("/", "/ana+books/"):
+            with self.subTest(path=path):
+                self.assertContains(self.client.get(path), f'href="{link}"')
+
+        response = self.client.get(link)
+        self.assertEqual(response.context["foruser"], self.owner)
+
     def test_userlist_filters_gifts_and_shows_actions_for_the_viewer(self):
         response = self.client.get("/alice/")
         self.assertTemplateUsed(response, "userlist.html")
